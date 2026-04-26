@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MONE Сочи — Премиальные номера в отеле</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent: #b8956b;
+            --accent-light: #c9a87c;
+            --accent-dark: #a07d55;
+            --bg-white: #ffffff;
+            --bg-beige: #f8f5f0;
+            --bg-light: #faf9f7;
+            --text-dark: #1a1a1a;
+            --text-medium: #555;
+            --text-light: #888;
+            --text-lighter: #aaa;
+            --border: #e8e4df;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--bg-white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            background: transparent;
+            padding-top: calc(14px + var(--safe-top));
+        }
+
+        .header.scrolled {
+            background: rgba(26, 26, 26, 0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 2.5px;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-family: 'Inter', sans-serif;
+            font-size: 7px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+        }
+
+        .btn-book-small {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .btn-book-small:active {
+            background: var(--accent-dark);
+            transform: scale(0.97);
+        }
+
+        .burger-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .burger-btn span {
+            width: 22px;
+            height: 2px;
+            background: #fff;
+            transition: all 0.3s;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .burger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(26, 26, 26, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            padding-top: var(--safe-top);
+        }
+
+        .mobile-nav.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 22px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            padding: 16px 20px;
+            width: 100%;
+            text-align: center;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .mobile-nav a:active {
+            color: var(--accent);
+        }
+
+        .mobile-nav .nav-divider {
+            width: 60px;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 8px auto;
+        }
+
+        .mobile-nav .mobile-contact {
+            margin-top: 30px;
+            text-align: center;
+            color: var(--accent);
+            font-size: 18px;
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+            padding: 16px 20px;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .hero-video-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-video-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(26,26,26,0.5) 0%,
+                rgba(26,26,26,0.3) 40%,
+                rgba(26,26,26,0.7) 80%,
+                rgba(26,26,26,0.9) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .hero-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+
+        .hero-stars span {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .hero-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+            display: inline;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.65;
+            margin-bottom: 28px;
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-hero-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 16px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-hero-primary:active {
+            background: var(--accent-dark);
+            transform: scale(0.98);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 15px 24px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-hero-secondary:active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ==================== SECTION COMMON ==================== */
+        .section {
+            padding: 56px 20px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+            line-height: 1.25;
+            margin-bottom: 36px;
+        }
+
+        /* ==================== FEATURES ==================== */
+        .features {
+            background: var(--bg-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 24px 14px;
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            transition: all 0.3s;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 14px;
+            color: var(--accent);
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .feature-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        /* ==================== WELCOME ==================== */
+        .welcome {
+            background: var(--bg-white);
+            padding-top: 48px;
+            padding-bottom: 48px;
+        }
+
+        .welcome-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-img {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .welcome-img:first-child {
+            grid-column: span 2;
+        }
+
+        .welcome-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .welcome-img:first-child img {
+            height: 200px;
+        }
+
+        .welcome-img:not(:first-child) img {
+            height: 140px;
+        }
+
+        .welcome-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .welcome-text {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .btn-read-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 28px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            width: 100%;
+            margin-top: 10px;
+            min-height: 50px;
+        }
+
+        .btn-read-more:active {
+            background: var(--accent-dark);
+            transform: scale(0.98);
+        }
+
+        .btn-read-more svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ==================== REVIEWS ==================== */
+        .reviews {
+            background: var(--bg-light);
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reviews-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 4px;
+        }
+
+        .reviews-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .review-card {
+            flex: 0 0 auto;
+            width: 240px;
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .review-logo-box {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .review-logo-box.booking { background: #003580; color: #fff; }
+        .review-logo-box.agoda { background: #5b2d8e; color: #fff; }
+        .review-logo-box.trip { background: #34e0a1; color: #000; font-size: 14px; }
+
+        .review-platform-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-score-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .review-big-score {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .review-score-star {
+            color: #f0c040;
+            font-size: 16px;
+        }
+
+        .review-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .review-badge.excellent { background: #e8f5e9; color: #2e7d32; }
+        .review-badge.good { background: #e3f2fd; color: #1565c0; }
+
+        .review-count {
+            font-size: 11px;
+            color: var(--text-lighter);
+            margin-top: 8px;
+        }
+
+        /* ==================== ROOMS ==================== */
+        .rooms {
+            background: var(--bg-beige);
+        }
+
+        .rooms-carousel-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+
+        .rooms-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .room-card {
+            min-width: 100%;
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-image {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .room-price-badge {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(26,26,26,0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .room-price-badge .from {
+            font-size: 10px;
+            opacity: 0.7;
+            display: block;
+        }
+
+        .room-price-badge .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .room-price-badge .per {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .room-info {
+            padding: 24px 20px;
+        }
+
+        .room-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .room-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .room-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .room-spec {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-medium);
+            padding: 6px 0;
+        }
+
+        .room-spec svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+            flex-shrink: 0;
+        }
+
+        .room-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-room-book {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-room-book:active {
+            background: var(--accent-dark);
+            transform: scale(0.98);
+        }
+
+        .btn-room-view {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-room-view:active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg-white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .carousel-btn:active {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .carousel-btn:active svg {
+            stroke: #fff;
+        }
+
+        .carousel-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-medium);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent);
+            width: 22px;
+            border-radius: 4px;
+        }
+
+        /* ==================== FACILITIES ==================== */
+        .facilities {
+            background: var(--bg-white);
+        }
+
+        .facilities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .facility-item {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            transition: all 0.3s;
+        }
+
+        .facility-item:active {
+            background: var(--bg-beige);
+        }
+
+        .facility-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: var(--bg-white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .facility-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .facility-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .facility-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.55;
+        }
+
+        /* ==================== VIDEO SECTION ==================== */
+        .video-section {
+            position: relative;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .video-bg {
+            position: absolute;
+            inset: 0;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,26,26,0.55);
+        }
+
+        .video-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .video-label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .video-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+
+        .video-play {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 6px 20px rgba(184, 149, 107, 0.4);
+        }
+
+        .video-play:active {
+            transform: scale(0.93);
+        }
+
+        .video-play svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+            margin-left: 3px;
+        }
+
+        /* ==================== LOCATION ==================== */
+        .location {
+            background: var(--bg-light);
+        }
+
+        .location-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .location-text {
+            font-size: 13px;
+            color: var(--text-medium);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .location-features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .location-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            font-size: 13px;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            border-radius: var(--radius-sm);
+            margin-bottom: 8px;
+        }
+
+        .location-features li svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+            flex-shrink: 0;
+        }
+
+        .location-map {
+            border-radius: var(--radius);
+            overflow: hidden;
+            height: 260px;
+            box-shadow: var(--shadow);
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ==================== FAQ ==================== */
+        .faq {
+            background: var(--bg-white);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            cursor: pointer;
+            gap: 14px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .faq-question h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--text-dark);
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-toggle svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-light);
+            fill: none;
+            stroke-width: 2;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .faq-item.active .faq-toggle svg {
+            stroke: #fff;
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-answer p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.7;
+            padding-bottom: 20px;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+        }
+
+        /* ==================== CTA ==================== */
+        .cta-section {
+            background: var(--primary-dark);
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .cta-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-subtitle {
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 28px;
+            line-height: 1.6;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 320px;
+            margin: 0 auto 24px;
+        }
+
+        .btn-cta-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 16px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cta-primary:active {
+            background: var(--accent-dark);
+        }
+
+        .btn-cta-secondary {
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 15px 24px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cta-secondary:active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cta-phone {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-block;
+            transition: color 0.3s;
+            padding: 10px;
+        }
+
+        .cta-phone:active {
+            color: var(--accent-light);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 40px 20px;
+            padding-bottom: calc(40px + var(--safe-bottom));
+        }
+
+        .footer-brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:active {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .footer-social a svg {
+            width: 18px;
+            height: 18px;
+            fill: rgba(255,255,255,0.7);
+        }
+
+        .footer-nav {
+            margin-bottom: 30px;
+        }
+
+        .footer-nav-title {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .footer-nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .footer-nav-grid a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 0;
+            display: block;
+            text-align: center;
+            transition: color 0.3s;
+        }
+
+        .footer-nav-grid a:active {
+            color: var(--accent);
+        }
+
+        .footer-contacts {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .footer-contacts a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            padding: 6px 0;
+            transition: color 0.3s;
+        }
+
+        .footer-contacts a:active {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-white);
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 30px 24px;
+            padding-bottom: calc(30px + var(--safe-bottom));
+            animation: slideUp 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-handle {
+            width: 40px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin: 0 auto 20px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--bg-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--text-medium);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .modal h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .modal > p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-medium);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            background: var(--bg-white);
+            border-radius: var(--radius-sm);
+            -webkit-appearance: none;
+            appearance: none;
+            min-height: 50px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+            border-radius: var(--radius-sm);
+            min-height: 52px;
+        }
+
+        .btn-submit:active {
+            background: var(--accent-dark);
+            transform: scale(0.98);
+        }
+
+        .btn-submit.success {
+            background: #4CAF50;
+        }
+
+        /* ==================== VIDEO MODAL ==================== */
+        .video-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-modal-overlay.active {
+            display: flex;
+        }
+
+        .video-modal-content {
+            width: 100%;
+            padding: 20px;
+            position: relative;
+        }
+
+        .video-modal-content video {
+            width: 100%;
+            border-radius: var(--radius);
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: -44px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .video-modal-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-up-delay-1 { transition-delay: 0.1s; }
+        .fade-up-delay-2 { transition-delay: 0.2s; }
+        .fade-up-delay-3 { transition-delay: 0.3s; }
+        .fade-up-delay-4 { transition-delay: 0.4s; }
+
+        /* ==================== STAGGERED FADE ==================== */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==================== PRELOADER ==================== */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--primary-dark);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 4px;
+        }
+
+        .preloader-bar {
+            width: 120px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .preloader-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+            animation: loadBar 1.5s ease forwards;
+        }
+
+        @keyframes loadBar {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">MONE</div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 40">
+                <rect x="5" y="5" width="30" height="30" rx="3" stroke="#b8956b" fill="none" stroke-width="2"/>
+                <path d="M12 28V16l8-6 8 6v12" stroke="#b8956b" fill="none" stroke-width="2"/>
+                <line x1="20" y1="20" x2="20" y2="28" stroke="#b8956b" stroke-width="2"/>
+            </svg>
+            <div>
+                <div class="logo-text">MONE</div>
+                <div class="logo-sub">Отель · Сочи</div>
+            </div>
+        </a>
+        <div class="header-actions">
+            <a href="#" class="btn-book-small" onclick="openModal(event)">Бронь</a>
+            <button class="burger-btn" id="burgerBtn" onclick="toggleMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE NAV -->
+    <nav class="mobile-nav" id="mobileNav">
+        <a href="#features" onclick="closeMenu()">Преимущества</a>
+        <div class="nav-divider"></div>
+        <a href="#rooms" onclick="closeMenu()">Номера</a>
+        <div class="nav-divider"></div>
+        <a href="#facilities" onclick="closeMenu()">Удобства</a>
+        <div class="nav-divider"></div>
+        <a href="#location" onclick="closeMenu()">Расположение</a>
+        <div class="nav-divider"></div>
+        <a href="#faq" onclick="closeMenu()">Вопросы</a>
+        <a href="#" class="mobile-contact" onclick="openModal(event); closeMenu();">Забронировать</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-video-wrap">
+            <video autoplay muted loop playsinline preload="auto">
+                <source src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/%D0%B3%D0%BB%D0%B0%D0%B2%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <h1 class="hero-title">
+                Премиальный отдых<br>в <span>MONE Сочи</span>
+            </h1>
+            <p class="hero-subtitle">
+                Два эксклюзивных номера в отеле 4*+ на Черноморском побережье. 
+                Подогреваемый бассейн круглый год, премиальный сервис и хвойный парк.
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-hero-primary" onclick="openModal(event)">Забронировать номер</a>
+                <a href="#rooms" class="btn-hero-secondary">Смотреть номера</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features" id="features">
+        <div class="section-label fade-up">Почему выбирают нас</div>
+        <h2 class="section-title fade-up">Наши преимущества</h2>
+        <div class="features-grid">
+            <div class="feature-item stagger-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 44 44"><circle cx="22" cy="16" r="8"/><path d="M11 38c0-6 5-11 11-11s11 5 11 11"/><path d="M30 10l3-3M33 13h3M28 16h5"/></svg>
+                </div>
+                <h3 class="feature-title">Идеальная локация</h3>
+                <p class="feature-desc">7 мин до аэропорта, 10 мин до «Ласточки», 5 мин до моря</p>
+            </div>
+            <div class="feature-item stagger-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 44 44"><rect x="6" y="12" width="32" height="22" rx="3"/><path d="M6 18h32"/><circle cx="16" cy="26" r="2.5"/><path d="M26 24h8M26 28h5"/></svg>
+                </div>
+                <h3 class="feature-title">Комфорт и стиль</h3>
+                <p class="feature-desc">Дизайнерские номера с панорамными окнами и видами</p>
+            </div>
+            <div class="feature-item stagger-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 44 44"><circle cx="22" cy="14" r="6.5"/><path d="M12 36c0-5 4-10 10-10s10 5 10 10"/><path d="M32 17l3 3M35 20v3M30 22l3 3"/></svg>
+                </div>
+                <h3 class="feature-title">Премиум сервис</h3>
+                <p class="feature-desc">Онлайн-заселение за 5 мин, выше стандартов 4*</p>
+            </div>
+            <div class="feature-item stagger-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 44 44"><path d="M22 6l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/><path d="M16 6l-3-3M28 6l3-3"/></svg>
+                </div>
+                <h3 class="feature-title">Лучшие цены</h3>
+                <p class="feature-desc">Прямое бронирование от собственника без наценок</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WELCOME -->
+    <section class="section welcome" id="welcome">
+        <div class="welcome-images fade-up">
+            <div class="welcome-img">
+                <img src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/hotel_502409_2c65bfd23ebf4d78830fd0b6b712679c.jpg" alt="Номер MONE" loading="lazy">
+            </div>
+            <div class="welcome-img">
+                <img src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/hotel_502409_4798a09c6b08ab2128081a3e76d0f99f.jpg" alt="Интерьер" loading="lazy">
+            </div>
+            <div class="welcome-img">
+                <img src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/ak-mone-sochi-4.jpg" alt="Вид" loading="lazy">
+            </div>
+        </div>
+        <div class="fade-up">
+            <div class="welcome-label">Добро пожаловать в MONE</div>
+            <h2 class="welcome-title">Люкс-отдых в сердце Адлера</h2>
+            <p class="welcome-text">
+                Отель MONE расположен на Черноморском побережье в окружении хвойного парка с реликтовыми деревьями. 
+                Два уникальных номера с дизайнерским интерьером предлагают всё необходимое для идеального отпуска.
+            </p>
+            <p class="welcome-text">
+                Зимой — горнолыжные курорты Красной Поляны в 40 минутах. Летом — море, парк и барбекю-зона. 
+                Круглогодичный комфорт для семьи, пары или соло-путешествия.
+            </p>
+            <a href="#rooms" class="btn-read-more">
+                Выбрать номер
+                <svg viewBox="0 0 14 14"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+        <div class="section-label fade-up">Отзывы гостей</div>
+        <h2 class="section-title fade-up">Нас рекомендуют</h2>
+        <div class="reviews-scroll">
+            <div class="review-card stagger-item">
+                <div class="review-header">
+                    <div class="review-logo-box booking">B.</div>
+                    <div class="review-platform-name">Booking.com</div>
+                </div>
+                <div class="review-score-row">
+                    <span class="review-big-score">8.8</span>
+                    <span class="review-score-star">★</span>
+                </div>
+                <span class="review-badge excellent">Превосходно</span>
+                <div class="review-count">4 849 отзывов</div>
+            </div>
+            <div class="review-card stagger-item">
+                <div class="review-header">
+                    <div class="review-logo-box agoda">a</div>
+                    <div class="review-platform-name">Agoda</div>
+                </div>
+                <div class="review-score-row">
+                    <span class="review-big-score">9.1</span>
+                    <span class="review-score-star">★</span>
+                </div>
+                <span class="review-badge excellent">Отлично</span>
+                <div class="review-count">Высокий рейтинг</div>
+            </div>
+            <div class="review-card stagger-item">
+                <div class="review-header">
+                    <div class="review-logo-box trip">
+                        <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#000" stroke-width="1.5"/><path d="M6 12c0-2 2-3.5 4-3.5s4 1.5 4 3.5" fill="none" stroke="#000" stroke-width="1.5"/><circle cx="7" cy="7" r="1.2" fill="#000"/><circle cx="13" cy="7" r="1.2" fill="#000"/></svg>
+                    </div>
+                    <div class="review-platform-name">TripAdvisor</div>
+                </div>
+                <div class="review-score-row">
+                    <span class="review-big-score">4.5</span>
+                    <span class="review-score-star">★</span>
+                </div>
+                <span class="review-badge good">Хорошо</span>
+                <div class="review-count">Высокий рейтинг</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS -->
+    <section class="section rooms" id="rooms">
+        <div class="section-label fade-up">Эксклюзивные предложения</div>
+        <h2 class="section-title fade-up">Номера в отеле MONE</h2>
+        <div class="rooms-carousel-wrap fade-up">
+            <div class="rooms-track" id="roomsTrack">
+                <!-- Room 1 -->
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/hotel_502409_2c65bfd23ebf4d78830fd0b6b712679c.jpg" alt="Студия Комфорт" loading="lazy">
+                        <div class="room-price-badge">
+                            <span class="from">от</span>
+                            <span class="price">6 500 ₽</span>
+                            <span class="per">/ ночь</span>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <h3 class="room-name">Студия «Комфорт» с видом на парк</h3>
+                        <p class="room-desc">
+                            Просторная студия с дизайнерским интерьером и панорамным окном на хвойный парк. 
+                            King Size кровать, рабочая зона, полностью оборудованная ванная.
+                        </p>
+                        <div class="room-specs">
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>
+                                28 м²
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M2 8h12M4 4l-2 4 2 4M12 4l2 4-2 4"/></svg>
+                                Вид на парк
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M3 10h10v3H3zM3 10V6a2 2 0 012-2h6a2 2 0 012 2v4"/></svg>
+                                King Bed
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M4 12V8a4 4 0 018 0v4"/></svg>
+                                Завтрак вкл.
+                            </div>
+                        </div>
+                        <div class="room-buttons">
+                            <a href="#" class="btn-room-book" onclick="openModal(event)">Забронировать</a>
+                            <a href="#" class="btn-room-view">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Room 2 -->
+                <div class="room-card">
+                    <div class="room-image">
+                        <img src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/hotel_502409_4798a09c6b08ab2128081a3e76d0f99f.jpg" alt="Делюкс Премиум" loading="lazy">
+                        <div class="room-price-badge">
+                            <span class="from">от</span>
+                            <span class="price">8 900 ₽</span>
+                            <span class="per">/ ночь</span>
+                        </div>
+                    </div>
+                    <div class="room-info">
+                        <h3 class="room-name">Делюкс «Премиум» с балконом</h3>
+                        <p class="room-desc">
+                            Просторный номер с отдельным балконом и видом на море или горы. 
+                            Зона отдыха с диваном, мини-бар, кофемашина, тропический душ.
+                        </p>
+                        <div class="room-specs">
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/></svg>
+                                38 м²
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M2 8h12M4 4l-2 4 2 4M12 4l2 4-2 4"/></svg>
+                                Вид на море
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M3 10h10v3H3zM3 10V6a2 2 0 012-2h6a2 2 0 012 2v4"/></svg>
+                                King Bed
+                            </div>
+                            <div class="room-spec">
+                                <svg viewBox="0 0 16 16"><path d="M4 12V8a4 4 0 018 0v4"/></svg>
+                                Балкон
+                            </div>
+                        </div>
+                        <div class="room-buttons">
+                            <a href="#" class="btn-room-book" onclick="openModal(event)">Забронировать</a>
+                            <a href="#" class="btn-room-view">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-btn" onclick="prevRoom()" aria-label="Назад">
+                <svg viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg>
+            </button>
+            <div class="carousel-dots">
+                <button class="carousel-dot active" onclick="goToRoom(0)" aria-label="Номер 1"></button>
+                <button class="carousel-dot" onclick="goToRoom(1)" aria-label="Номер 2"></button>
+            </div>
+            <button class="carousel-btn" onclick="nextRoom()" aria-label="Вперёд">
+                <svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section class="section facilities" id="facilities">
+        <div class="section-label fade-up">Всё для вашего комфорта</div>
+        <h2 class="section-title fade-up">Удобства и сервисы</h2>
+        <div class="facilities-list">
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><path d="M8 34h28M11 34V20a11 11 0 0122 0v14"/><circle cx="22" cy="14" r="3.5"/><path d="M15 34v-3a7 7 0 0114 0v3"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Подогреваемый бассейн</h4>
+                    <p class="facility-desc">Открытый бассейн с подогревом до +29°C круглый год. Спасатели на дежурстве, махровые халаты в номерах.</p>
+                </div>
+            </div>
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><path d="M8 30h28M15 30V16h14v14"/><path d="M18 16v-3h8v3"/><circle cx="22" cy="11" r="1.5"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Ресторан и бар</h4>
+                    <p class="facility-desc">Завтраки «шведский стол» (8:00–11:00). Ресторан A la Carte (12:30–23:00). Детское меню.</p>
+                </div>
+            </div>
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><rect x="8" y="18" width="28" height="14" rx="2"/><path d="M11 18v-3a3 3 0 013-3h16a3 3 0 013 3v3"/><circle cx="14" cy="28" r="1.5"/><circle cx="30" cy="28" r="1.5"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Бесплатная парковка</h4>
+                    <p class="facility-desc">Охраняемая парковка для гостей. Трансфер от аэропорта по запросу.</p>
+                </div>
+            </div>
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><path d="M22 6c-7 0-13 5-13 13s6 13 13 13 13-5 13-13S29 6 22 6z"/><path d="M22 2v3M22 39v3M6 22H3M41 22h-3"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Спа-центр</h4>
+                    <p class="facility-desc">Расслабляющие массажи и уходовые процедуры. Профессиональные мастера.</p>
+                </div>
+            </div>
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14"/><path d="M22 10v12l7 3.5"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Фитнес-центр</h4>
+                    <p class="facility-desc">Современное оборудование: кардио, силовые тренажёры. Доступ 24/7.</p>
+                </div>
+            </div>
+            <div class="facility-item stagger-item">
+                <div class="facility-icon">
+                    <svg viewBox="0 0 44 44"><path d="M8 34h28M11 34V23c0-5 5-10 11-10s11 5 11 10v11"/><path d="M16 34v-3a6 6 0 0112 0v3"/></svg>
+                </div>
+                <div>
+                    <h4 class="facility-title">Для семей с детьми</h4>
+                    <p class="facility-desc">Детская площадка, игровой клуб с аниматором, настольные игры. Реликтовый парк.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="video-section">
+        <img class="video-bg" src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/ebade450baac60a838a174c24a2bb6d3.jpg" alt="Отель MONE" loading="lazy">
+        <div class="video-overlay"></div>
+        <div class="video-content fade-up">
+            <div class="video-label">Видео отеля</div>
+            <h2 class="video-title">Откройте MONE для себя</h2>
+            <button class="video-play" onclick="playVideo()" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24"><polygon points="8,4 20,12 8,20"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section location" id="location">
+        <div class="section-label fade-up">Как добраться</div>
+        <h2 class="section-title fade-up">Удобное расположение</h2>
+        <div class="fade-up">
+            <h3 class="location-title">Адлер, ул. Ленина 217а</h3>
+            <p class="location-text">
+                Тихий район Адлера, окружённый хвойным парком. До моря — 5 минут пешком. 
+                До аэропорта — 7 минут на машине.
+            </p>
+            <ul class="location-features">
+                <li>
+                    <svg viewBox="0 0 20 20"><path d="M10 2C6 2 3 5.5 3 9c0 5 7 11 7 11s7-6 7-11c0-3.5-3-7-7-7z"/><circle cx="10" cy="9" r="2"/></svg>
+                    г. Сочи, Адлер, ул. Ленина 217а
+                </li>
+                <li>
+                    <svg viewBox="0 0 20 20"><path d="M4 16V6l6-4 6 4v10l-6 4z"/><path d="M4 16h12M8 10h4"/></svg>
+                    7 минут от аэропорта Сочи
+                </li>
+                <li>
+                    <svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M7 15v2M13 15v2M5 5V3h10v2"/></svg>
+                    10 минут от ст. «Ласточка»
+                </li>
+                <li>
+                    <svg viewBox="0 0 20 20"><path d="M3 14h14M5 14V8a5 5 0 0110 0v6"/></svg>
+                    5 минут до Черного моря
+                </li>
+                <li>
+                    <svg viewBox="0 0 20 20"><path d="M10 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+                    40 минут до Красной Поляны
+                </li>
+            </ul>
+        </div>
+        <div class="location-map fade-up">
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A0&amp;source=constructor&amp;ll=39.9334%2C43.4028&amp;z=15&amp;pt=39.9334%2C43.4028%2Cpm2rdm" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq" id="faq">
+        <div class="section-label fade-up">Ответы на вопросы</div>
+        <h2 class="section-title fade-up">Частые вопросы</h2>
+        <div class="faq-list fade-up">
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Как проходит заселение?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Онлайн-регистрация за 5–7 минут. Заполняете данные заранее, на месте получаете ключ через киоск за 2 минуты. Без очередей.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>В какое время заезд и выезд?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Заезд с 14:00, выезд до 12:00. Ранний заезд и поздний выезд возможны по запросу — уточняйте при бронировании.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Завтрак включён в стоимость?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Да, завтрак «шведский стол» включён в оба номера. Подаётся с 8:00 до 11:00. Доступно A la Carte меню в течение дня.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Можно ли с детьми?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Конечно! Детская площадка, игровой клуб с аниматором, детское меню, детская зона в бассейне (с 20 апреля).</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Бассейн работает зимой?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Да, бассейн подогревается до +29°C круглый год. Зимний сезон — с ноября по март. Спасатели на дежурстве.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Есть ли парковка?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Да, бесплатная охраняемая парковка на территории. Трансфер от аэропорта по предварительному заказу.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h4>Как забронировать номер?</h4>
+                    <div class="faq-toggle">
+                        <svg viewBox="0 0 14 14"><path d="M1 7h12M7 1v12"/></svg>
+                    </div>
+                </div>
+                <div class="faq-answer">
+                    <p>Нажмите «Забронировать», позвоните 8 (495) 275-21-20 или напишите на mone@nedvexhotels.ru. Бронирование напрямую — без наценок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="fade-up">
+            <h2 class="cta-title">Готовы забронировать?</h2>
+            <p class="cta-subtitle">Свяжитесь напрямую и получите лучшие условия без наценок посредников</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-cta-primary" onclick="openModal(event)">Забронировать онлайн</a>
+                <a href="tel:+74952752120" class="btn-cta-secondary">Позвонить</a>
+            </div>
+            <a href="tel:+74952752120" class="cta-phone">8 (495) 275-21-20</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <div class="footer-logo">MONE</div>
+            <p>Два эксклюзивных номера в премиальном отеле 4*+ на Черноморском побережье. Прямое бронирование от собственника.</p>
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="6" r="1.5" fill="currentColor"/></svg>
+                </a>
+                <a href="#" aria-label="Telegram">
+                    <svg viewBox="0 0 24 24"><path d="M3 12l18-7-4 17-5-5-4 3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </a>
+                <a href="#" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 2 .5 3.5 1.5 5L2 22l5-1.5c1.5 1 3 1.5 5 1.5 5.5 0 10-4.5 10-10S17.5 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-nav">
+            <div class="footer-nav-title">Навигация</div>
+            <div class="footer-nav-grid">
+                <a href="#features">Преимущества</a>
+                <a href="#rooms">Номера</a>
+                <a href="#facilities">Удобства</a>
+                <a href="#location">Расположение</a>
+                <a href="#faq">Вопросы</a>
+                <a href="#" onclick="openModal(event)">Бронирование</a>
+            </div>
+        </div>
+        <div class="footer-contacts">
+            <a href="tel:+74952752120">8 (495) 275-21-20</a>
+            <a href="mailto:mone@nedvexhotels.ru">mone@nedvexhotels.ru</a>
+            <a href="#">г. Сочи, Адлер, ул. Ленина 217а</a>
+        </div>
+        <div class="footer-bottom">
+            © 2026 MONE Сочи. Все права защищены.
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-handle"></div>
+            <h3>Бронирование номера</h3>
+            <p>Заполните форму — мы свяжемся для подтверждения</p>
+            <form onsubmit="submitForm(event)" id="bookingForm">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" placeholder="Иван Иванов" required inputmode="text">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" required inputmode="tel">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Заезд</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Выезд</label>
+                        <input type="date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Выберите номер</label>
+                    <select required>
+                        <option value="">— Выберите —</option>
+                        <option value="studio">Студия «Комфорт» — от 6 500 ₽</option>
+                        <option value="deluxe">Делюкс «Премиум» — от 8 900 ₽</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Взрослых</label>
+                        <select>
+                            <option>1</option>
+                            <option selected>2</option>
+                            <option>3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Детей</label>
+                        <select>
+                            <option selected>0</option>
+                            <option>1</option>
+                            <option>2</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal-overlay" id="videoModal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" onclick="closeVideoModal()">
+                <svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>
+            </button>
+            <video id="videoPlayer" controls playsinline>
+                <source src="https://raw.githubusercontent.com/Kr4kas-help/Imeg/main/%D0%B3%D0%BB%D0%B0%D0%B2%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1800);
+        });
+
+        // Header scroll
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+
+        // Mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('mobileNav');
+            const btn = document.getElementById('burgerBtn');
+            nav.classList.toggle('active');
+            btn.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+        }
+
+        function closeMenu() {
+            document.getElementById('mobileNav').classList.remove('active');
+            document.getElementById('burgerBtn').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Rooms carousel
+        let currentRoom = 0;
+        const totalRooms = 2;
+        const track = document.getElementById('roomsTrack');
+        const dots = document.querySelectorAll('.carousel-dot');
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentRoom * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentRoom);
+            });
+        }
+
+        function nextRoom() {
+            currentRoom = (currentRoom + 1) % totalRooms;
+            updateCarousel();
+        }
+
+        function prevRoom() {
+            currentRoom = (currentRoom - 1 + totalRooms) % totalRooms;
+            updateCarousel();
+        }
+
+        function goToRoom(index) {
+            currentRoom = index;
+            updateCarousel();
+        }
+
+        let carouselInterval = setInterval(nextRoom, 5000);
+
+        // Touch swipe
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const carouselWrap = document.querySelector('.rooms-carousel-wrap');
+
+        carouselWrap.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            clearInterval(carouselInterval);
+        }, { passive: true });
+
+        carouselWrap.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextRoom();
+                else prevRoom();
+            }
+            carouselInterval = setInterval(nextRoom, 5000);
+        }, { passive: true });
+
+        // Modal
+        function openModal(e) {
+            e.preventDefault();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            e.preventDefault();
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = '✓ Заявка отправлена!';
+            btn.classList.add('success');
+            btn.disabled = true;
+            setTimeout(() => {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    btn.textContent = 'Отправить заявку';
+                    btn.classList.remove('success');
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 300);
+            }, 2000);
+        }
+
+        // Video modal
+        function playVideo() {
+            document.getElementById('videoModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('videoPlayer').play().catch(() => {});
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('videoPlayer').pause();
+        }
+
+        // FAQ
+        function toggleFaq(el) {
+            const item = el.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .stagger-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Set min dates
+        const today = new Date().toISOString().split('T')[0];
+        document.querySelectorAll('input[type="date"]').forEach(input => {
+            input.setAttribute('min', today);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPos = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+                    window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Prevent overscroll bounce on iOS
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target.closest('.modal') || e.target.closest('.video-modal-overlay')) return;
+        }, { passive: true });
+    </script>
+</body>
+</html>
+
